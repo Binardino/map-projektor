@@ -86,9 +86,8 @@ export function createMapView({ svgEl, width, height, layers, zoomExtent = MAIN_
   // lives inside it.
   const viewport = svg.append("g").attr("class", "viewport");
 
-  // One wrapper for every world-space layer, so the upside-down flip (see
-  // animateRecenterFlip) animates a single transform and the layers cannot
-  // drift apart.
+  // One wrapper for every world-space layer, so the polyhedral route
+  // (see animation.js) hides and shows them all at once.
   const world = viewport.append("g").attr("class", "world");
 
   const view = { svg, width, height, world, layers: {}, projectionDef: null, rotation: null, transform: d3.zoomIdentity };

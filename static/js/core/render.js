@@ -40,9 +40,8 @@ export function renderMap(view, projection) {
   // on an axis where the zoomed map is smaller than the window, d3.zoom keeps
   // it centred instead, and on Mercator the poles (which overflow the initial
   // frame on purpose, see fitProjection) stay reachable. Set on every render
-  // since the outline depends on the projection; the recenter rotation and
-  // the upside-down flip (a mirror about the viewport's centre) don't change
-  // its bounding box.
+  // since the outline depends on the projection; the recenter rotation
+  // doesn't change its bounding box.
   view.zoom.translateExtent(path.bounds({ type: "Sphere" }));
 }
 

@@ -795,7 +795,7 @@ def phone_turns(page):
     map_fits_window(page)
     assert page.evaluate(PROJECTION_JS) == "robinson", "the morph should finish despite the turn"
 
-    # An upside-down map is mirrored around its height, which the turn changes
+    # The south-up map has to follow the new height too
     page.evaluate("() => document.querySelector('.recenter-btn[data-preset-id=\"southAmericaFlipped\"]').click()")
     settle(page)
     page.set_viewport_size(LANDSCAPE_VIEWPORT)

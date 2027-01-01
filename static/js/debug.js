@@ -22,7 +22,6 @@ window.__app = {
   makeProjection: mainView.makeProjection,
   get currentProjectionId() { return getState().projectionId; },
   get currentRecenterRotate() { return getState().recenter.rotate; },
-  get currentRecenterFlip() { return getState().recenter.flip; },
   get isAnimating() { return getState().busy; },
   get currentZoomTransform() { return mainView.transform; },
   // Re-renders every text-bearing UI part as a language change would, so a

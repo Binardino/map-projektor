@@ -1,4 +1,3 @@
-import { refreshFlip } from "./recenter.js";
 import { mainView } from "./scene.js";
 import { emit, getState, subscribe } from "../state.js";
 
@@ -17,7 +16,6 @@ function fitToContainer() {
   if (getState().busy || !width || !height) return;
   if (width === mainView.width && height === mainView.height) return;
   mainView.resize(width, height);
-  refreshFlip(mainView);
   if (!mainView.projectionDef) return; // the data is still loading: init draws at the new size
   mainView.render();
   emit("view:changed");

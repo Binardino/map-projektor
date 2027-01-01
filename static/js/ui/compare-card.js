@@ -165,9 +165,8 @@ function placeUnder(x, y) {
 // reaching d3.zoom and globeDrag, so a drag anywhere else still pans the
 // map (or turns the globe), and the wheel still zooms over it. The drag's
 // coordinates are those of the overlay's parent, which already undo the
-// camera zoom and the upside-down flip. The subject is where the country
-// is held, so it follows the pointer from where it was grabbed instead of
-// jumping under it.
+// camera zoom. The subject is where the country is held, so it follows the
+// pointer from where it was grabbed instead of jumping under it.
 // Each country moves on its own; the one being dragged is raised so it
 // passes over the others.
 const compareDrag = d3.drag()

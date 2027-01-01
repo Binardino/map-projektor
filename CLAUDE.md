@@ -122,7 +122,7 @@ tools                           draw into view.layers.<name> of every view that 
 |---|---|
 | `projectionId` | `core/transition.js` |
 | `busy` | `core/busy.js` (`runExclusive`) |
-| `recenter: { preset, rotate, tilt, flip }` | `core/recenter.js` (the globe drag goes through `setViewRotation`) |
+| `recenter: { preset, rotate, tilt }` | `core/recenter.js` (the globe drag goes through `setViewRotation`) |
 | `language` | `i18n.js` (`setLanguage`) |
 | `flightPathMode` | `tools/flight-path.js` |
 | `tissotVisible` | `tools/tissot.js` (others ask with the `tissot:requested` event) |
