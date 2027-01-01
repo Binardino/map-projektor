@@ -11,6 +11,7 @@ import "./core/share-link.js";
 import "./ui/info-card.js";
 import "./ui/compare-card.js";
 import "./ui/sidebar.js";
+import "./ui/south-up-note.js";
 import "./data/views.js";
 import "./core/recenter.js";
 import "./core/camera.js";

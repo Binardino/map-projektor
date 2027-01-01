@@ -252,6 +252,41 @@ def south_up_view(page):
         assert_south_up(page, proj_id)
 
 
+def south_up_note(page):
+    """The note explaining the south-up map is there whenever the map is turned,
+    and a closed one stays closed until the view is chosen again."""
+    page.keyboard.press("Escape")
+    note = page.locator("#south-up-note")
+    assert note.is_hidden(), "the note shows on a north-up map"
+    view(page, "southAmericaFlipped")
+    assert note.is_visible(), "the Brazil view opened without its note"
+
+    box = page.locator("#map-svg").bounding_box()
+    x, y = box["x"] + box["width"] / 2, box["y"] + box["height"] / 2
+    page.mouse.move(x, y)
+    page.mouse.down()
+    page.mouse.move(x + 40, y, steps=4)
+    page.mouse.up()
+    assert note.is_visible(), "dragging the globe, still south up, took the note away"
+
+    page.click("#south-up-note-close")
+    assert note.is_hidden(), "✕ left the note open"
+    switch(page, "robinson")
+    assert note.is_hidden(), "a projection switch reopened a closed note"
+
+    view(page, "africa")
+    view(page, "southAmericaFlipped")
+    assert note.is_visible(), "choosing the view again did not bring the note back"
+    view(page, "africa")
+    assert note.is_hidden(), "the note outlived the south-up map"
+
+    page.goto(f"{BASE_URL}#p=robinson&v=southAmericaFlipped")
+    page.reload()
+    page.wait_for_selector("path.country", state="attached")
+    settle(page)
+    assert note.is_visible(), "a shared link opened the Brazil view without its note"
+
+
 def globe_drag_follows_pointer(page):
     """The globe turns the way it is pulled, south-up view included, and a
     drag leaves that view's south at the top."""
@@ -823,7 +858,7 @@ def onboarding_landscape(page):
 
 
 ONBOARDING_SCENARIOS = [onboarding_tour, onboarding_skip_and_escape, onboarding_mobile, onboarding_landscape]
-SCENARIOS = [welcome_modal, *ONBOARDING_SCENARIOS, view_survives_switch, africa_view, south_up_view, globe_drag_follows_pointer, polar_route_and_south_up, shared_link, facet_globe_matches_net, polyhedral_route, polyhedral_route_cleans_up_on_failure, polyhedral_swap_never_thins_the_globe, camera, tools_and_cards, country_drag, ui_rebuild, projection_title_pinned, language_choice, info_panel, info_panel_wikipedia, info_panel_tissot, info_panel_tour, mobile_drawer, phone_turns]
+SCENARIOS = [welcome_modal, *ONBOARDING_SCENARIOS, view_survives_switch, africa_view, south_up_view, south_up_note, globe_drag_follows_pointer, polar_route_and_south_up, shared_link, facet_globe_matches_net, polyhedral_route, polyhedral_route_cleans_up_on_failure, polyhedral_swap_never_thins_the_globe, camera, tools_and_cards, country_drag, ui_rebuild, projection_title_pinned, language_choice, info_panel, info_panel_wikipedia, info_panel_tissot, info_panel_tour, mobile_drawer, phone_turns]
 
 
 def main():

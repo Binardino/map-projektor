@@ -968,6 +968,34 @@ body {
   line-height: 1.5;
 }
 
+/* Explains the south-up map. Bottom left, clear of the toolbar and its cards,
+   and over the empty space a phone leaves under a flat map. Smaller than the
+   cards someone opens on purpose: this one comes uninvited. */
+#south-up-note {
+  position: absolute;
+  bottom: 12px;
+  left: 12px;
+  z-index: 8;
+  width: 320px;
+  max-width: calc(100% - 24px);
+  max-height: calc(100% - 24px);
+  padding: 14px 16px;
+  overflow-y: auto;
+}
+
+#south-up-note .floating-card-title {
+  font-size: 16px;
+}
+
+#south-up-note .floating-card-close {
+  flex-shrink: 0;
+}
+
+#south-up-note .floating-card-description {
+  margin-top: 6px;
+  font-size: 14px;
+}
+
 /* Bottom info panel. It sits under the map in #main's column, so the map
    shrinks to make room instead of being covered: core/resize.js already
    follows the container. */
@@ -1248,6 +1276,7 @@ body {
 #help-modal:is(:lang(ar), :lang(ur)),
 #tour-bubble:is(:lang(ar), :lang(ur)),
 #floating-cards:is(:lang(ar), :lang(ur)),
+#south-up-note:is(:lang(ar), :lang(ur)),
 #info-panel:is(:lang(ar), :lang(ur)),
 .tool-btn[data-tooltip]:is(:lang(ar), :lang(ur)):hover::after {
   direction: rtl;
