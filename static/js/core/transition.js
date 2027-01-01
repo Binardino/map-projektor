@@ -67,7 +67,7 @@ export async function switchProjection(newProjId) {
   // The active view carries over to any compatible projection (transitionTo
   // morphs with its rotation). Albers/polar can't be recentred, so ease back
   // to Europe first — otherwise the morph would end on a snapped rotation.
-  if (!getProjection(newProjId).recenterable && (getState().recenter.rotate || getState().recenter.flip)) {
+  if (!getProjection(newProjId).recenterable && getState().recenter.rotate) {
     await applyRecenter("world");
   }
   transitionTo(newProjId);

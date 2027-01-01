@@ -19,7 +19,6 @@ export const TIMING = {
   polarSpin: 700,        // polar route: globe turns to/from the pole
   polarUnfold: 800,      // polar route: globe → polar view
   recenterRotation: 900, // a view preset's rotation
-  recenterFlip: 900,     // the upside-down view's coin flip
   cameraReset: 500,      // camera back to the default framing
   zoomButton: 200,       // one ± button press
   wheelZoom: 150,        // easing of one mouse-wheel notch

@@ -2,6 +2,16 @@
 
 All notable changes to this project are documented here, grouped by sprint/session. Format loosely follows [Keep a Changelog](https://keepachangelog.com/).
 
+## 2027-01-01 — The Brazil view turns the map (on `fix/brazil-view-rotation`)
+
+### Fixed
+- The Brazil-centred view put south at the top with a vertical mirror: Africa stayed on the right of Brazil and every coastline was back to front. The map is now turned by 180°, with east on the left, as on the IBGE and McArthur maps the view cites. Going to this view and back, the globe tips over instead of folding flat
+- On the globe, dragging in this view turned the map against the pointer. It now follows it, and south stays at the top, on a flat map chosen afterwards too
+
+### Changed
+- The half turn is part of the view's rotation, so the mirror's own state, animation and resize code are gone
+- `scripts/e2e_smoke.py` checks where Brazil, Argentina and Nigeria sit on screen in this view, on every projection that takes a view, and that the globe follows a drag in the four directions
+
 ## 2026-11-18 — Review fixes for the faceted globe (on `fix/dymaxion-facet-review`)
 
 ### Fixed

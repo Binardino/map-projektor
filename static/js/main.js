@@ -27,7 +27,7 @@ import { getProjection } from "./data/projections.js";
 import { buildLightGeometry } from "./core/geometry.js";
 import { preferredLanguage, setLanguage } from "./i18n.js";
 import { openHelpModal } from "./ui/welcome-modal.js";
-import { refreshFlip, rotationFor, startOnView } from "./core/recenter.js";
+import { rotationFor, startOnView } from "./core/recenter.js";
 import { startOnProjection } from "./core/transition.js";
 import { keepLinkInStep, parseLink } from "./core/share-link.js";
 import { mainView } from "./core/scene.js";
@@ -61,7 +61,6 @@ async function init() {
 
   const initialProj = getProjection(getState().projectionId);
   mainView.setProjection(initialProj, rotationFor(initialProj)).render();
-  refreshFlip(mainView);
   emit("view:changed"); // first draw of the overlays that follow the view
   // From the first change on, not the link applied above: a plain visit
   // keeps a bare URL, so reloading it still opens on the welcome modal.

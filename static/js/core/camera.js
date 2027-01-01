@@ -101,11 +101,13 @@ const globeDrag = d3.drag()
   })
   .on("drag", (event) => {
     const projDef = getProjection(getState().projectionId);
-    const [lambda, phi] = rotationFor(projDef) || [0, 0, 0];
-    const newLambda = lambda + event.dx * GLOBE_DRAG_SENSITIVITY;
-    const tilt = [newLambda, Math.max(-90, Math.min(90, phi - event.dy * GLOBE_DRAG_SENSITIVITY)), 0];
-    // Flat maps keep the dragged longitude but never the tilt (see tilted in data/projections.js)
-    setViewRotation([newLambda, 0, 0], tilt);
+    const [lambda, phi, roll] = rotationFor(projDef) || [0, 0, 0];
+    // South up, the globe is turned by half a turn: so is the pull it gets
+    const degrees = roll === 180 ? -GLOBE_DRAG_SENSITIVITY : GLOBE_DRAG_SENSITIVITY;
+    const newLambda = lambda + event.dx * degrees;
+    const tilt = [newLambda, Math.max(-90, Math.min(90, phi - event.dy * degrees)), roll];
+    // Flat maps keep the dragged longitude and south up, but never the tilt (see tilted in data/projections.js)
+    setViewRotation([newLambda, 0, roll], tilt);
     mainView.setProjection(projDef, rotationFor(projDef)).render();
     emit("view:changed");
   });
