@@ -17,27 +17,26 @@
 // animateTransition); only Albers/polar, which can't be recentred, ease
 // back to Europe-centered first (see switchProjection).
 //
-// The "upside-down" preset is a true vertical mirror (flipVertical),
-// not a 180° rotate() — d3's rotate() performs a rigid rotation of the
-// sphere, which has no fixed axis at the equator: a 180° roll there
-// flips both north/south AND east/west (point symmetry), not the
-// clean south-up-only mirror real upside-down maps use. Reflection
-// isn't expressible as a sphere rotation, so it's applied as a 2D SVG
-// transform on top of the (longitude-only) rotated render instead.
+// The south-up preset turns the sphere by half a turn about its centre
+// (the third angle), which turns the whole map like a sheet of paper: south
+// at the top and east on the left, as on the IBGE and McArthur maps. Not a
+// vertical mirror, which would leave east on the right and draw every
+// coastline back to front.
 // ============================================================
 // Labels live in static/i18n/<lang>.json under view.<id>.name / .description.
 // id stays "world" (state checks and the perf harness key on it) although it is shown as Europe-centered.
-// `rotate` is the longitude-only rotation flat maps use; `tilt` (optional)
-// is the globe's full rotation, which also tips the view's region to the
-// middle of the disc — on the globe a longitude turn alone left Europe
-// near the top edge and barely told Europe- and Africa-centered apart.
+// `rotate` is the rotation flat maps use: a longitude, plus the half turn of
+// the south-up view; `tilt` (optional) is the globe's full rotation, which
+// also tips the view's region to the middle of the disc — on the globe a
+// longitude turn alone left Europe near the top edge and barely told
+// Europe- and Africa-centered apart.
 export const RECENTER_PRESETS = [
   { id: "world", rotate: null, tilt: [-15, -50, 0] },
   { id: "china", rotate: [-105, 0, 0], tilt: [-100, -35, 0] },
   { id: "africa", rotate: [-20, 0, 0] },
   { id: "america", rotate: [90, 0, 0], tilt: [90, -20, 0] },
   { id: "oceania", rotate: [-150, 0, 0], tilt: [-150, -10, 0] },
-  { id: "southAmericaFlipped", rotate: [60, 0, 0], flipVertical: true },
+  { id: "southAmericaFlipped", rotate: [60, 0, 180] },
 ];
 
 

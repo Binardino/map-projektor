@@ -31,6 +31,14 @@ COUNTRY_X_JS = """(name) => {
     return box.x + box.width / 2;
 }"""
 
+# Where countries sit on screen, every transform included: a mirrored map and
+# a turned one put them in different places, which getBBox would not show.
+SCREEN_CENTRES_JS = """(names) => Object.fromEntries(names.map((name) => {
+    const path = [...document.querySelectorAll("path.country")].find((p) => p.__data__.properties.name === name);
+    const box = path.getBoundingClientRect();
+    return [name, { x: box.x + box.width / 2, y: box.y + box.height / 2 }];
+}))"""
+
 CAMERA_JS = "() => document.querySelector('g.viewport').getAttribute('transform') || ''"
 
 
@@ -103,6 +111,14 @@ TOUR_TARGETS = ['.proj-btn[data-proj-id="mercator"]', '.proj-btn[data-proj-id="e
 # The tour opens on a demonstration: its first steps switch the projection themselves.
 TOUR_SHOWS = ["mercator", "equalEarth"]
 PROJECTION_JS = "() => window.__app.currentProjectionId"
+
+
+def assert_south_up(page, where):
+    """South at the top by turning the map, as on the IBGE and McArthur maps:
+    Africa lies left of Brazil. To the right, the world is a mirror image."""
+    at = page.evaluate(SCREEN_CENTRES_JS, ["Brazil", "Argentina", "Nigeria"])
+    assert at["Argentina"]["y"] < at["Brazil"]["y"], f"{where}: south should be at the top, got {at}"
+    assert at["Nigeria"]["x"] < at["Brazil"]["x"], f"{where}: Africa should be left of Brazil, got {at}"
 
 
 # ---------------------------------------------------------------- scenarios
@@ -224,15 +240,26 @@ def africa_view(page):
     assert africa_x < europe_x, f"Nigeria should move left ({europe_x:.0f} → {africa_x:.0f})"
 
 
-def polar_route_and_flip(page):
+def south_up_view(page):
+    """The Brazil view is turned the same way on every projection that takes a view."""
+    ids = page.evaluate("() => __app.PROJECTIONS.filter((p) => p.recenterable).map((p) => p.id)")
+    for proj_id in ids:
+        page.goto(f"{BASE_URL}#p={proj_id}&v=southAmericaFlipped")
+        page.reload()  # a hash-only goto stays on the same document
+        page.wait_for_selector("path.country", state="attached")
+        settle(page)
+        assert page.evaluate(PROJECTION_JS) == proj_id
+        assert_south_up(page, proj_id)
+
+
+def polar_route_and_south_up(page):
     page.keyboard.press("Escape")
     switch(page, "mercator")
     switch(page, "polarNorth")
     assert page.evaluate("() => __app.currentProjectionId") == "polarNorth"
     switch(page, "mercator")
     view(page, "southAmericaFlipped")
-    transform = page.evaluate("() => __app.mapGroup.node().closest('g.world').style.transform")
-    assert "scale(1, -1)" in transform, f"flip should end mirrored, got {transform!r}"
+    assert_south_up(page, "after the sweep")
 
 
 def shared_link(page):
@@ -247,8 +274,7 @@ def shared_link(page):
     assert not modal_open(page), "a shared link should skip the welcome modal"
     assert page.evaluate("() => __app.currentProjectionId") == "mercator"
     assert active_view(page) == "southAmericaFlipped"
-    transform = page.evaluate("() => __app.mapGroup.node().closest('g.world').style.transform")
-    assert "scale(1, -1)" in transform, f"the linked view should open mirrored, got {transform!r}"
+    assert_south_up(page, "the linked view")
 
     history = page.evaluate("() => history.length")
     switch(page, "robinson")
@@ -771,7 +797,7 @@ def onboarding_landscape(page):
 
 
 ONBOARDING_SCENARIOS = [onboarding_tour, onboarding_skip_and_escape, onboarding_mobile, onboarding_landscape]
-SCENARIOS = [welcome_modal, *ONBOARDING_SCENARIOS, view_survives_switch, africa_view, polar_route_and_flip, shared_link, facet_globe_matches_net, polyhedral_route, polyhedral_route_cleans_up_on_failure, polyhedral_swap_never_thins_the_globe, camera, tools_and_cards, country_drag, ui_rebuild, projection_title_pinned, language_choice, info_panel, info_panel_wikipedia, info_panel_tissot, info_panel_tour, mobile_drawer, phone_turns]
+SCENARIOS = [welcome_modal, *ONBOARDING_SCENARIOS, view_survives_switch, africa_view, south_up_view, polar_route_and_south_up, shared_link, facet_globe_matches_net, polyhedral_route, polyhedral_route_cleans_up_on_failure, polyhedral_swap_never_thins_the_globe, camera, tools_and_cards, country_drag, ui_rebuild, projection_title_pinned, language_choice, info_panel, info_panel_wikipedia, info_panel_tissot, info_panel_tour, mobile_drawer, phone_turns]
 
 
 def main():
