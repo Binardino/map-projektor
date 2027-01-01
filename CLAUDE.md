@@ -36,7 +36,7 @@ The golden files take `--write` after a deliberate change. **Before a PR:** `scr
 | `static/js/main.js` | ES module entry: imports every module, then `init()` |
 | `static/js/data/` | `projections.js` (PROJECTIONS registry), `views.js` (recenter presets) |
 | `static/js/core/` | Map view (`map-view.js`), the main map (`scene.js`), projection fitting, rendering, animation, recenter, camera, selection, transitions, moving a shape across the sphere (`sphere-move.js`, used by the compare card's country drag), the shareable link (`share-link.js`) |
-| `static/js/ui/` | Info panel (along the bottom of the map), compare card, sidebar, mobile drawer, welcome modal, onboarding tour, theme |
+| `static/js/ui/` | Info panel (along the bottom of the map), compare card, sidebar, south-up note, mobile drawer, welcome modal, onboarding tour, theme |
 | `static/js/tools/` | Distortion grid, reference lines; `index.js` is core's only way in (side-by-side, flight path, true size are kept but not loaded) |
 | `static/js/debug.js` | Read-only `window.__app` hook for the test scripts |
 | `static/css/style.css` | CSS variables (theme) + layout |

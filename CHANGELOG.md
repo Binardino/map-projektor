@@ -2,6 +2,17 @@
 
 All notable changes to this project are documented here, grouped by sprint/session. Format loosely follows [Keep a Changelog](https://keepachangelog.com/).
 
+## 2027-01-01 — A note explains the south-up map (on `feat/south-up-note`)
+
+### Added
+- "Why is south at the top?": a small note on the map, in the 18 languages, whenever south is at the top, shared links included. Visitors took the Brazil-centred view for a bug, and its explanation was only a tooltip, which a phone never shows. It stays while the globe is dragged, goes with ✕ or with the view, and comes back the next time the view is chosen
+
+### Fixed
+- The explanation, in every language: IBGE is Brazil's national institute of geography and statistics, not its mapping institute, and the text no longer implies that there are only two ways up for a map. It now opens by saying that the view is a choice, not a mistake
+
+### Tests
+- A smoke scenario for the note, and `scripts/text_fit.py` checks that it fits and covers no control, in every language and window
+
 ## 2027-01-01 — The Brazil view turns the map (on `fix/brazil-view-rotation`)
 
 ### Fixed
