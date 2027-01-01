@@ -1604,6 +1604,18 @@ body[data-theme="dark"] {
     max-height: calc(100% - 20px);
   }
 
+  /* Wide and low, between the drawer's button and the toolbar: at the bottom
+     it covered the info panel, which lies over the map here. */
+  #south-up-note {
+    top: 10px;
+    right: 96px;
+    bottom: auto;
+    left: 56px;
+    width: auto;
+    max-width: 480px;
+    max-height: calc(100% - 72px);
+  }
+
   /* Taller than the window here, so these scroll inside it like the info card. */
   #language-card,
   #compare-card {
