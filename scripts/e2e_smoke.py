@@ -252,6 +252,32 @@ def south_up_view(page):
         assert_south_up(page, proj_id)
 
 
+def globe_drag_follows_pointer(page):
+    """The globe turns the way it is pulled, south-up view included, and a
+    drag leaves that view's south at the top."""
+    page.keyboard.press("Escape")
+    box = page.locator("#map-svg").bounding_box()
+    x, y = box["x"] + box["width"] / 2, box["y"] + box["height"] / 2
+    for preset in ("america", "southAmericaFlipped"):
+        for dx, dy in ((60, 0), (-60, 0), (0, 60), (0, -60)):
+            view(page, preset)  # a drag detaches the view: start each one from it
+            before = page.evaluate(SCREEN_CENTRES_JS, ["Brazil", "Argentina"])
+            page.mouse.move(x, y)
+            page.mouse.down()
+            page.mouse.move(x + dx, y + dy, steps=6)
+            page.mouse.up()
+            after = page.evaluate(SCREEN_CENTRES_JS, ["Brazil", "Argentina"])
+            moved = sum((after["Brazil"][axis] - before["Brazil"][axis]) * pull for axis, pull in (("x", dx), ("y", dy)))
+            went = f"{preset}: pulled by {(dx, dy)}, went from {before} to {after}"
+            assert moved > 0, went
+            # A drag that set the globe north up again could still pass the line above
+            south_up = [at["Argentina"]["y"] < at["Brazil"]["y"] for at in (before, after)]
+            assert south_up == [preset == "southAmericaFlipped"] * 2, went
+    assert_south_up(page, "after a drag")
+    switch(page, "robinson")
+    assert_south_up(page, "on a flat map after a drag")
+
+
 def polar_route_and_south_up(page):
     page.keyboard.press("Escape")
     switch(page, "mercator")
@@ -797,7 +823,7 @@ def onboarding_landscape(page):
 
 
 ONBOARDING_SCENARIOS = [onboarding_tour, onboarding_skip_and_escape, onboarding_mobile, onboarding_landscape]
-SCENARIOS = [welcome_modal, *ONBOARDING_SCENARIOS, view_survives_switch, africa_view, south_up_view, polar_route_and_south_up, shared_link, facet_globe_matches_net, polyhedral_route, polyhedral_route_cleans_up_on_failure, polyhedral_swap_never_thins_the_globe, camera, tools_and_cards, country_drag, ui_rebuild, projection_title_pinned, language_choice, info_panel, info_panel_wikipedia, info_panel_tissot, info_panel_tour, mobile_drawer, phone_turns]
+SCENARIOS = [welcome_modal, *ONBOARDING_SCENARIOS, view_survives_switch, africa_view, south_up_view, globe_drag_follows_pointer, polar_route_and_south_up, shared_link, facet_globe_matches_net, polyhedral_route, polyhedral_route_cleans_up_on_failure, polyhedral_swap_never_thins_the_globe, camera, tools_and_cards, country_drag, ui_rebuild, projection_title_pinned, language_choice, info_panel, info_panel_wikipedia, info_panel_tissot, info_panel_tour, mobile_drawer, phone_turns]
 
 
 def main():
