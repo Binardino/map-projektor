@@ -53,6 +53,21 @@ MEASURE_JS = """async () => {
   if (!inWindow(box(document.getElementById("compare-card")))) hard.push("compare card outside the window");
   document.getElementById("compare-toggle-btn").click();
 
+  // The south-up note comes uninvited: besides fitting, it must leave every
+  // control around it reachable.
+  const note = document.getElementById("south-up-note");
+  note.hidden = false;
+  const noteBox = box(note);
+  if (!inWindow(noteBox)) hard.push("south-up note outside the window");
+  if (note.scrollWidth > note.clientWidth + 1) hard.push("south-up note text too wide");
+  if (note.scrollHeight > note.clientHeight + 1) scrolls.push("south-up note");
+  for (const id of ["sidebar-toggle", "zoom-controls", "map-tools", "map-credit", "info-panel"]) {
+    const other = box(document.getElementById(id));
+    const apart = noteBox.right <= other.left || other.right <= noteBox.left || noteBox.bottom <= other.top || other.bottom <= noteBox.top;
+    if (other.width && !apart) hard.push(`south-up note covers #${id}`);
+  }
+  note.hidden = true;
+
   // The info panel, unfolded. Its columns may scroll on a short screen by
   // design; what must hold is the panel inside the window, its header on one
   // row of controls and the toolbar still whole above it.

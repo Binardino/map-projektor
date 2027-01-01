@@ -68,6 +68,7 @@
   <link rel="modulepreload" href="static/js/ui/mobile-sidebar.js" />
   <link rel="modulepreload" href="static/js/ui/onboarding.js" />
   <link rel="modulepreload" href="static/js/ui/sidebar.js" />
+  <link rel="modulepreload" href="static/js/ui/south-up-note.js" />
   <link rel="modulepreload" href="static/js/ui/theme.js" />
   <link rel="modulepreload" href="static/js/ui/language-picker.js" />
   <link rel="modulepreload" href="static/js/ui/welcome-modal.js" />
@@ -150,6 +151,13 @@
             </select>
           </div>
         </div>
+        <aside id="south-up-note" class="floating-card" aria-labelledby="south-up-note-title" hidden>
+          <div class="floating-card-header">
+            <p id="south-up-note-title" class="floating-card-title" data-i18n="view.southAmericaFlipped.noteTitle"></p>
+            <button id="south-up-note-close" class="floating-card-close" data-i18n-attr="aria-label:common.close">✕</button>
+          </div>
+          <p class="floating-card-description" data-i18n="view.southAmericaFlipped.description"></p>
+        </aside>
         <a id="map-credit" href="https://github.com/Binardino" target="_blank" rel="noopener" dir="ltr">© Binardino · GitHub</a>
       </div>
 
